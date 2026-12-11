@@ -1,0 +1,19 @@
+{
+  "name": "shared-standards-bot",
+  "private": true,
+  "type": "module",
+  "description": "Per-developer Grok Bot template: loads shared pack Rules/AGENTS.md/agents while you operate on a consumer monorepo (your credentials).",
+  "scripts": {
+    "check": "tsc --noEmit",
+    "dev": "agent-sdk dev",
+    "validate": "agent-sdk validate"
+  },
+  "dependencies": {
+    "@grok/agent-sdk": "^0.7.9",
+    "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0",
+    "typescript": "6.0.3"
+  }
+}

@@ -1,10 +1,10 @@
 # AGENTS.md (template)
 
-> Copy this file to the root of your monorepo (or service subtree) and replace the placeholders. Keep it short so agents load it every turn.
+> Copy useful sections into the root of your consumer monorepo (or service subtree). Prefer a `standards-ref.yaml` pointer to the platform pack—you do not need to fork the whole pack. Each developer may run a **personal** bot from the pack’s `standards-bot/` template.
 
 ## Intent
 
-This repo uses a **Shared Standards Pack** (Rules + Cloud Agent prompt templates + light indexing guidance). Standards live in version control so any team can copy them. Prefer the pack over inventing one-off conventions mid-task.
+This repo follows the **shared standards pack** (Rules + Cloud Agent prompt templates + light indexing guidance). Personal bots and Cloud Agents load Rules from the pack checkout named in `standards-ref.yaml` (or `STANDARDS_PACK_ROOT`), not from a local fork. Prefer pack Rules over inventing one-off conventions mid-task.
 
 ## Model guidance
 
@@ -12,9 +12,9 @@ For complex or ambiguous work (cross-cutting design, triage, multi-service refac
 
 ## Codebase context
 
-1. Load root `AGENTS.md` and `rules/` before editing.
+1. Load platform pack guidance first (`standards-ref.yaml` → pack `AGENTS.md` / `rules/`, or a local copy under `rules/` if you vendored files).
 2. Search the owning service under `{{SERVICE_ROOT}}` before proposing new modules or APIs.
-3. Treat paths listed in `instance-config.yaml` as protected (`legacy/`, `generated/`, etc.): do not edit casually; escalate if a task requires it.
+3. Treat paths listed in instance config as protected (`legacy/`, `generated/`, etc.): do not edit casually; escalate if a task requires it.
 4. Prefer existing logging and error helpers over ad-hoc `console.*` or bare throws.
 5. Keep PRs scoped; do not “drive-by” unrelated packages.
 
@@ -22,11 +22,13 @@ For complex or ambiguous work (cross-cutting design, triage, multi-service refac
 
 | Need | Location |
 |------|----------|
-| Coding Rules | `rules/` |
-| Agent prompts | `agents/` |
+| Pack pointer | `standards-ref.yaml` (recommended) |
+| Coding Rules | Platform pack `rules/` (or local copy) |
+| Agent prompts | Platform pack `agents/` |
 | Pack instance config | `templates/instance-config.yaml` (or your adopted path) |
-| Decisions | `adrs/` |
+| Personal bot setup | Pack `docs/create-your-bot.md` |
+| Decisions | Pack `adrs/` |
 
-## Continuity (optional)
+## Continuity
 
-A personal Grok Bot can sit on top of this pack for memory across sessions. The bot is optional; the pack must remain useful without it.
+Each developer may instantiate a personal Grok Bot from the pack’s `standards-bot/` template (their credentials and memory). The **pack** is the shared standards layer; bots are not a shared org service and must not replace pack Rules.
