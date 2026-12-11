@@ -1,0 +1,15 @@
+# Thin pointer for a consumer monorepo (e.g. Medusa).
+# Drop this file at the consumer repo root as `standards-ref.yaml`.
+# The platform Shared Standards Bot reads it to find the pack—no full fork required.
+#
+# Prefer local_path when CI/agents already check out the pack beside the consumer.
+# Otherwise set pack_repo + pack_ref and let ops clone that ref into STANDARDS_PACK_ROOT.
+
+pack_repo: https://github.com/tsahiduek/shared-standards-pack-sample
+pack_ref: main
+
+# Example when the pack is checked out next to the consumer:
+# local_path: ../shared-standards-pack-sample
+
+# Optional human note for reviewers
+notes: Platform-owned standards pack. Bot loads Rules/AGENTS.md/agents from the pack, not from a consumer fork.

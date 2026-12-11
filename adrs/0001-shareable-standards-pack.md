@@ -39,6 +39,7 @@ Adoption means copying or vendoring these files into a target monorepo (or subtr
 
 ### Follow-ups
 
-- Document a suggested sync cadence (periodic PR from upstream pack)
+- Document a suggested sync cadence (periodic PR from upstream pack) — see `docs/consumer-adoption.md`
 - Optionally add a CI check that fails on Rule-pattern violations in `src/`
 - Publish more agent templates (migration, incident notes) as the sample grows
+- Platform bot + remote reference pattern — see ADR-0002
