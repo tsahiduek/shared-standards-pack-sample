@@ -1,12 +1,12 @@
 # Shared Standards Pack — AGENTS.md
 
-This repository is a **platform-owned Shared Standards Pack** for Grok Build. It is the canonical source of Rules, agent prompt templates, and indexing guidance. A **Shared Standards Bot** (see `standards-bot/`) loads **this pack** while operating on **other** monorepos (for example Medusa)—it does not require each product team to fork the pack.
+This repository is a **platform-owned Shared Standards Pack** for Grok Build. It is the canonical **shared** source of Rules, agent prompt templates, and indexing guidance. Developers each instantiate a **personal** Grok Bot from `standards-bot/` (their credentials and continuity) that loads **this pack** while operating on **other** monorepos (for example Medusa)—product teams do not need to fork the pack.
 
 ## Intent
 
-- One standards source for many consumer repos.
+- One standards source for many consumer repos (the pack is shared).
 - Keep adoption cheap: consumers add a thin `standards-ref.yaml` (preferred) or selectively copy files; avoid full forks.
-- Automate PR standards review and routine tasks via the platform bot; keep personal Grok Bots optional for continuity.
+- Each developer may create their own bot from the template for PR review, routine tasks, and continuity; there is no shared org bot service.
 - Stay demo-friendly with a small service slice under `examples/sample-service/`.
 
 ## Model guidance
@@ -15,7 +15,7 @@ For complex design, multi-file refactors, triage across unclear requirements, or
 
 ## How agents should use codebase context
 
-1. **Read this pack first** — `AGENTS.md`, `rules/`, and any ADR that touches the change area. When the bot injected `standards/`, read that tree.
+1. **Read this pack first** — `AGENTS.md`, `rules/`, and any ADR that touches the change area. When a bot injected `standards/`, read that tree.
 2. **Know the work target** — consumer monorepo code (PR diff or checkout) is separate from the pack; do not invent consumer-local Rules that contradict the pack.
 3. **Index before editing** — search the relevant service slice so you do not invent APIs or paths that already exist.
 4. **Prefer pack Rules over improvisation** — if a Rule forbids casual edits under `legacy/` or `generated/`, stop and ask; do not “just fix” generated output.
@@ -28,17 +28,18 @@ For complex design, multi-file refactors, triage across unclear requirements, or
 |------|------|
 | `rules/` | Team Rules (logging/errors, protected paths, …) |
 | `agents/` | Cloud Agent prompt templates |
-| `standards-bot/` | Agent SDK sample: pack as standards source → consumer as work target |
+| `standards-bot/` | **Per-developer** Agent SDK template (copy → personal bot) |
+| `docs/create-your-bot.md` | How each developer creates their bot from the template |
 | `templates/` | Copyable `AGENTS.md`, instance config, `standards-ref.yaml` |
 | `docs/consumer-adoption.md` | How consumers point at this pack |
-| `examples/sample-service/` | Tiny monorepo slice to exercise Rules/agents |
+| `examples/sample-service/` | Tiny monorepo slice to exercise Rules/bots |
 | `adrs/` | Architecture Decision Records |
 
 ## Continuity
 
-- **Platform bot** — persistent shared layer; loads this pack for reviews and routine automation on consumer repos.
-- **Personal Grok Bot** — optional per engineer for session memory. Useful glue; never a substitute for pack Rules.
+- **Pack** — shared org Rules and templates.
+- **Personal Grok Bot** — each developer’s instance from `standards-bot/`; credentials and session continuity are personal. Never a substitute for pack Rules; never a single shared org bot.
 
 ## Adopting elsewhere
 
-Prefer a remote reference: copy `templates/standards-ref.yaml` into the consumer root and point the bot at this pack (`STANDARDS_PACK_ROOT` / `pack_ref`). See `docs/consumer-adoption.md` and the root `README.md`. Selective copy of `rules/` + `agents/` remains valid when no bot host is available.
+Prefer a remote reference: copy `templates/standards-ref.yaml` into the consumer root and point personal bots at this pack (`STANDARDS_PACK_ROOT` / `pack_ref`). See `docs/create-your-bot.md`, `docs/consumer-adoption.md`, and the root `README.md`. Selective copy of `rules/` + `agents/` remains valid when no personal bot is in use yet.

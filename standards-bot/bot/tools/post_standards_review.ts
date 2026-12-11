@@ -98,7 +98,7 @@ function reviewBody(verdict: string, findings: Finding[], notes?: string): strin
   }
   lines.push(
     "",
-    "_Reviewed against the platform Shared Standards Pack (`standards/` workspace)._",
+    "_Reviewed against the shared standards pack (`standards/` workspace) by a personal standards bot._",
   );
   return lines.join("\n");
 }

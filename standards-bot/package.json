@@ -2,7 +2,7 @@
   "name": "shared-standards-bot",
   "private": true,
   "type": "module",
-  "description": "Sample Grok Bot that loads Rules, AGENTS.md, and agent templates from the Shared Standards Pack while operating on a consumer monorepo.",
+  "description": "Per-developer Grok Bot template: loads shared pack Rules/AGENTS.md/agents while you operate on a consumer monorepo (your credentials).",
   "scripts": {
     "check": "tsc --noEmit",
     "dev": "agent-sdk dev",

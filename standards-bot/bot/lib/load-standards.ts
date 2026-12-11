@@ -87,8 +87,8 @@ export async function standardsWorkspaceFiles(
     "standards/SOURCE.txt": [
       `packRoot=${snap.packRoot}`,
       `source=${snap.source}`,
-      "These files are the platform Shared Standards Pack.",
-      "Review and automate against them; do not invent parallel rules.",
+      "These files are the shared platform standards pack.",
+      "Your personal bot reviews against them; do not invent parallel rules.",
     ].join("\n"),
   };
   if (snap.instanceConfig) {

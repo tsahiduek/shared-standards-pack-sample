@@ -1,19 +1,26 @@
 import { defaultGitHubPullRequestDispatch, githubChannel } from "@grok/agent-sdk/channels/github";
+import { CONSUMER_REPOS, watches } from "../lib/consumer-repos.js";
 import { standardsWorkspaceFiles } from "../lib/load-standards.js";
 
 const MAX_DIFF_CHARS = 150_000;
 
 /**
- * On PR events, inject the Shared Standards Pack into `standards/` and the
- * PR diff into `pr/`. The bot reviews the consumer repo against pack Rules—
- * it does not require the consumer to vendor the whole pack.
+ * Per-developer GitHub channel: your Cursor account, your consumer repos.
+ * Injects the *shared* pack into `standards/` and the consumer PR into `pr/`.
  */
 export default githubChannel({
-  botName: "shared-standards-bot",
-  cursorAccount: true,
+  botName: "standards-bot",
+  // Empty CONSUMER_REPOS → cursorAccount: true and pass --repo at serve time.
+  // Non-empty → pin the allowlist in your personal bot copy.
+  cursorAccount:
+    CONSUMER_REPOS.length > 0 ? { repos: [...CONSUMER_REPOS] } : true,
   deliverReplies: false,
   onComment: () => null,
   onPullRequest: (ctx, pr) => {
+    const fullName = `${ctx.repository.owner}/${ctx.repository.name}`;
+    if (!watches(fullName)) {
+      return null;
+    }
     if (pr.draft) {
       return null;
     }
@@ -24,7 +31,7 @@ export default githubChannel({
     return {
       auth: dispatch.auth,
       context: [
-        "Standards live under standards/ (platform pack). Read standards/AGENTS.md and standards/rules/ before judging the diff.",
+        "Standards live under standards/ (shared platform pack). Read standards/AGENTS.md and standards/rules/ before judging the diff.",
         "Consumer PR diff is pr/diff.patch. Review only that diff against pack Rules.",
         "Call load_standards if you need an index; call post_standards_review once when done.",
       ],
@@ -48,7 +55,7 @@ export default githubChannel({
               : text,
           "pr/head.sha": pr.headSha,
           "pr/meta.txt": [
-            `repo=${ctx.repository.owner}/${ctx.repository.name}`,
+            `repo=${fullName}`,
             `number=${pr.number}`,
             `title=${pr.title}`,
           ].join("\n"),

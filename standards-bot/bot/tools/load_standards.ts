@@ -4,7 +4,7 @@ import { loadStandards } from "../lib/load-standards.js";
 
 export default defineTool({
   description:
-    "Load the platform Shared Standards Pack (AGENTS.md, rules/, agents/, instance config). Call before reviewing or changing a consumer monorepo.",
+    "Load the shared standards pack (AGENTS.md, rules/, agents/, instance config). Call before reviewing or changing a consumer monorepo.",
   effect: "read",
   inputSchema: z.object({
     includeBodies: z

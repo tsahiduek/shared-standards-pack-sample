@@ -1,10 +1,10 @@
 # AGENTS.md (template)
 
-> Copy useful sections into the root of your consumer monorepo (or service subtree). Prefer a `standards-ref.yaml` pointer to the platform pack when the Shared Standards Bot is available—you do not need to fork the whole pack.
+> Copy useful sections into the root of your consumer monorepo (or service subtree). Prefer a `standards-ref.yaml` pointer to the platform pack—you do not need to fork the whole pack. Each developer may run a **personal** bot from the pack’s `standards-bot/` template.
 
 ## Intent
 
-This repo follows the **platform Shared Standards Pack** (Rules + Cloud Agent prompt templates + light indexing guidance). When a platform bot is attached, it loads Rules from the pack checkout named in `standards-ref.yaml`, not from a local fork. Prefer pack Rules over inventing one-off conventions mid-task.
+This repo follows the **shared standards pack** (Rules + Cloud Agent prompt templates + light indexing guidance). Personal bots and Cloud Agents load Rules from the pack checkout named in `standards-ref.yaml` (or `STANDARDS_PACK_ROOT`), not from a local fork. Prefer pack Rules over inventing one-off conventions mid-task.
 
 ## Model guidance
 
@@ -26,8 +26,9 @@ For complex or ambiguous work (cross-cutting design, triage, multi-service refac
 | Coding Rules | Platform pack `rules/` (or local copy) |
 | Agent prompts | Platform pack `agents/` |
 | Pack instance config | `templates/instance-config.yaml` (or your adopted path) |
+| Personal bot setup | Pack `docs/create-your-bot.md` |
 | Decisions | Pack `adrs/` |
 
-## Continuity (optional)
+## Continuity
 
-A personal Grok Bot can sit on top for memory across sessions. The **platform** Shared Standards Bot is the shared automation layer; personal bots are optional and must not replace pack Rules.
+Each developer may instantiate a personal Grok Bot from the pack’s `standards-bot/` template (their credentials and memory). The **pack** is the shared standards layer; bots are not a shared org service and must not replace pack Rules.

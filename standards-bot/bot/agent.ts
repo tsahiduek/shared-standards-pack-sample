@@ -1,11 +1,11 @@
 import { defineAgent } from "@grok/agent-sdk";
 
 /**
- * Platform standards bot.
+ * Per-developer standards bot template.
  *
- * - Standards source: this pack (STANDARDS_PACK_ROOT / standards-ref / ../)
- * - Work target: a consumer monorepo (e.g. Medusa), not a fork of the pack
- * - Built-in tools: read, grep; authored: load_standards, read_pack_file, post_standards_review
+ * - Standards source: shared pack (STANDARDS_PACK_ROOT / standards-ref / ../)
+ * - Work target: a consumer monorepo (e.g. Medusa) under your GitHub account
+ * - Credentials / continuity: yours — copy this project; do not share one org bot
  */
 export default defineAgent({
   model: {
