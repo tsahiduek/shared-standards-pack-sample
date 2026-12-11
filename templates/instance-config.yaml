@@ -1,0 +1,30 @@
+# Shared Standards Pack — instance config
+# Copy into your monorepo and adjust paths/names. Agents and humans should
+# treat this as the pack’s local binding, not a runtime service.
+
+pack:
+  name: shared-standards-pack
+  version: 0.1.0
+
+# Roots agents should index first in a large monorepo.
+service_roots:
+  - examples/sample-service
+  # - services/image-pipeline
+  # - services/asset-catalog
+
+protected_paths:
+  - "**/legacy/**"
+  - "**/generated/**"
+
+rules_dir: rules
+agents_dir: agents
+adrs_dir: adrs
+
+# Preferred model for complex Cloud Agent work (triage, review, design).
+preferred_model_complex: grok-4.7
+
+# Logging / error helpers the logging Rule expects teams to prefer.
+conventions:
+  logger_module: src/logger.ts
+  error_wrap_symbol: AppError
+  forbid_bare_console: true

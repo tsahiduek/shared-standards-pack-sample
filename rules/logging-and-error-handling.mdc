@@ -1,0 +1,30 @@
+---
+description: Enforce structured logging and wrapped errors in service code
+globs:
+  - "**/src/**/*.ts"
+  - "**/src/**/*.js"
+alwaysApply: false
+---
+
+# Logging and error handling
+
+When adding or changing application code under a service `src/` tree:
+
+1. **Do not** use bare `console.log`, `console.error`, or `console.warn` for operational logging. Import and use the service logger (see `templates/instance-config.yaml` → `conventions.logger_module`, e.g. `src/logger.ts` with `createLogger` / `logger.info|warn|error`).
+2. **Do not** throw raw strings or anonymous `Error` objects for expected failure modes. Wrap with the service error type (`AppError` or the symbol named in instance config) and include a stable `code` plus a human-readable message.
+3. Log failures at the boundary where they are handled or rethrown; include `code` and a short context object (ids, operation name)—never secrets, tokens, or full request bodies.
+4. Prefer existing logger and error helpers in the owning service over inventing a new logging stack mid-PR.
+
+## Examples
+
+```ts
+// ❌ avoid
+console.error("upload failed", err);
+throw new Error("upload failed");
+
+// ✅ prefer
+logger.error("upload failed", { code: "UPLOAD_FAILED", assetId });
+throw new AppError("UPLOAD_FAILED", "Asset upload failed", { cause: err });
+```
+
+If the service has no logger yet, add a minimal one in-service (see `examples/sample-service/src/logger.ts`) rather than falling back to `console.*`.

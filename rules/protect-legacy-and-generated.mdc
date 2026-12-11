@@ -1,0 +1,26 @@
+---
+description: Protect legacy and generated folders from casual edits
+globs:
+  - "**/legacy/**"
+  - "**/generated/**"
+alwaysApply: false
+---
+
+# Protect legacy and generated paths
+
+Paths matching `**/legacy/**` and `**/generated/**` (see `templates/instance-config.yaml` → `protected_paths`) are **not** normal edit surfaces.
+
+## Agents must
+
+1. **Refuse casual edits** under these trees. Do not “clean up,” rename, reformat, or “fix typing” in `legacy/` or `generated/` as drive-by work.
+2. **Treat `generated/` as build output** — change the generator, schema, or OpenAPI source instead; regenerate rather than hand-editing emitted files.
+3. **Treat `legacy/` as freeze-by-default** — only modify when the task explicitly requires a legacy change and the user/owner has approved that scope.
+4. **Escalate** when a requested fix seems to require editing protected paths: say which files are blocked, suggest the owning source of truth, and ask before proceeding.
+5. **Never delete** legacy shims or generated artifacts to “simplify” unless the task is explicitly a removal with a migration plan.
+
+## Allowed exceptions
+
+- A task whose description explicitly names the legacy/generated file and states that editing it is intentional.
+- Regenerating `generated/` via the project’s documented codegen command (not hand-patches).
+
+When in doubt, leave the file alone and document the blocker in the PR or triage note.
