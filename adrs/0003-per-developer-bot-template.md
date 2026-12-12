@@ -34,3 +34,4 @@ Product correction: the **pack** is shared and platform-owned; the **Grok Bot is
 ### Follow-ups
 
 - Keep `docs/create-your-bot.md` aligned with Agent SDK CLI flags as they evolve
+- Main-follow default + dual create paths — see [ADR-0004](./0004-main-follow-and-dual-create-paths.md)
