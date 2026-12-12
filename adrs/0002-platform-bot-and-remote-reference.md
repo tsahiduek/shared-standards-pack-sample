@@ -36,5 +36,6 @@ Consumers still need a way to adopt without forking the entire pack. Options: se
 ### Follow-ups
 
 - Per-developer bot ownership and create-from-template docs — see ADR-0003
+- Main-follow default (vs routine pin bumps) — see ADR-0004
 - Add a pinned-tag example once the pack cuts a release tag
 - Optional CI in consumers that fails if `standards-ref.yaml` points at a missing ref

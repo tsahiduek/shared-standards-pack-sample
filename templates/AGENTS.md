@@ -26,7 +26,8 @@ For complex or ambiguous work (cross-cutting design, triage, multi-service refac
 | Coding Rules | Platform pack `rules/` (or local copy) |
 | Agent prompts | Platform pack `agents/` |
 | Pack instance config | `templates/instance-config.yaml` (or your adopted path) |
-| Personal bot setup | Pack `docs/create-your-bot.md` |
+| Personal bot setup | Pack `docs/create-your-bot.md` / `docs/bootstrap-dev-bot.md` |
+| Main-follow | Pack `docs/following-pack-main.md` |
 | Decisions | Pack `adrs/` |
 
 ## Continuity
