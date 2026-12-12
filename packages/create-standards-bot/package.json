@@ -1,0 +1,23 @@
+{
+  "name": "create-standards-bot",
+  "version": "0.1.0",
+  "private": false,
+  "type": "module",
+  "description": "Scaffold a personal standards bot from the Shared Standards Pack template (Agent SDK 0.7.9).",
+  "bin": {
+    "create-standards-bot": "./bin/create.mjs"
+  },
+  "files": [
+    "bin"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "create-standards-bot",
+    "agent-sdk",
+    "grok",
+    "standards-pack"
+  ],
+  "license": "UNLICENSED"
+}

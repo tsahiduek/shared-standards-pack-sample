@@ -28,10 +28,13 @@ For complex design, multi-file refactors, triage across unclear requirements, or
 |------|------|
 | `rules/` | Team Rules (logging/errors, protected paths, …) |
 | `agents/` | Cloud Agent prompt templates |
-| `standards-bot/` | **Per-developer** Agent SDK template (copy → personal bot) |
-| `docs/create-your-bot.md` | How each developer creates their bot from the template |
+| `standards-bot/` | **Per-developer** Agent SDK template (scaffold/copy → personal bot) |
+| `packages/create-standards-bot/` | `npx` scaffold for a personal bot (main-follow default) |
+| `docs/create-your-bot.md` | Create paths: npx, bootstrap, manual |
+| `docs/bootstrap-dev-bot.md` | Starter-prompt checklist for an *existing* bot |
+| `docs/following-pack-main.md` | How main-follow / pack refresh works |
 | `templates/` | Copyable `AGENTS.md`, instance config, `standards-ref.yaml` |
-| `docs/consumer-adoption.md` | How consumers point at this pack |
+| `docs/consumer-adoption.md` | How consumers point at this pack (`pack_ref: main`) |
 | `examples/sample-service/` | Tiny monorepo slice to exercise Rules/bots |
 | `adrs/` | Architecture Decision Records |
 
@@ -42,4 +45,4 @@ For complex design, multi-file refactors, triage across unclear requirements, or
 
 ## Adopting elsewhere
 
-Prefer a remote reference: copy `templates/standards-ref.yaml` into the consumer root and point personal bots at this pack (`STANDARDS_PACK_ROOT` / `pack_ref`). See `docs/create-your-bot.md`, `docs/consumer-adoption.md`, and the root `README.md`. Selective copy of `rules/` + `agents/` remains valid when no personal bot is in use yet.
+Prefer a remote reference on **`main`**: copy `templates/standards-ref.yaml` into the consumer root (`pack_ref: main`) and point personal bots at a pack checkout (`STANDARDS_PACK_ROOT`). Create via `packages/create-standards-bot` or bootstrap an existing bot with `docs/bootstrap-dev-bot.md`. See `docs/following-pack-main.md`, `docs/create-your-bot.md`, `docs/consumer-adoption.md`, and the root `README.md`. Selective copy of `rules/` + `agents/` remains valid when no personal bot is in use yet.
