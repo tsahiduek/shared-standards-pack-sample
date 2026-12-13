@@ -16,8 +16,8 @@ ADR-0003 made bots per-developer while the pack stays shared. Onboarding still n
 
 1. **Main-follow default** — `pack_ref: main` and durable pack checkouts on `main` are the recommended default. The bot host refreshes with `git pull` (or equivalent). Updates appear on subsequent loads/turns, not as magic-live mid-turn rewrites. Pinning tags/SHAs remains documented for freezes.
 2. **Dual create paths**
-   - **A.** `packages/create-standards-bot` — `npx`-friendly scaffold from `standards-bot/`, defaults to main-follow, prints login + consumer-repo next steps (Agent SDK 0.7.9).
-   - **B.** `docs/bootstrap-dev-bot.md` — durable checklist an *existing* bot can follow when given a starter prompt (“read this file and set up against the pack on main”).
+   - **A.** `docs/bootstrap-dev-bot.md` — durable checklist an *existing* bot can follow when given a starter prompt (“read this file and set up against the pack on main”). **Primary** for Cursor-hosted bots with trusted account identity (see ADR-0005).
+   - **B.** `packages/create-standards-bot` — optional local `npx` scaffold from `standards-bot/` (self-host / template copy); defaults to main-follow; prints local login + consumer-repo next steps (Agent SDK 0.7.9).
 3. Keep the pack shared and bots personal. Do not ship a fake Cursor UI or a shared org bot service.
 
 ## Consequences

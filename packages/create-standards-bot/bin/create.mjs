@@ -224,25 +224,30 @@ function printNextSteps({ targetAbs, packRootAbs, packRef, installed }) {
 Pack checkout (main-follow @ ${packRef}):
   ${packRootAbs}
 
-Next steps:
+This scaffold is for OPTIONAL local self-host (or template copy before a hosted deploy).
+Primary path for most developers: Cursor-hosted bot + trusted account identity —
+paste the starter prompt from docs/bootstrap-dev-bot.md (no login / CURSOR_API_KEY).
+
+Local next steps (self-host only):
   1. cd ${targetAbs}
   2. export STANDARDS_PACK_ROOT="${packRootAbs}"
      # optional: copy .env.example → .env and load it in your shell
   3. ${installed ? "Already ran npm install." : "npm install"}
   4. npx --yes "${AGENT_SDK}" login
+     # or CURSOR_API_KEY if you already self-host that way
   5. Edit bot/lib/consumer-repos.ts → your consumer repos (e.g. your-org/medusa)
   6. npm run validate && npm run check
   7. npm run dev
      # or: npx --yes "${AGENT_SDK}" serve --dev --cursor-events --repo owner/name
 
-Smoke:
+Local smoke:
   npx --yes "${AGENT_SDK}" run --json \\
-    "Call load_standards and list Rule filenames."
+    --message "Call load_standards and list Rule filenames."
 
 Refresh pack later (not magic-live mid-turn):
   git -C "$STANDARDS_PACK_ROOT" pull
 
-Existing bot instead of scaffold? Point it at:
+Existing hosted bot instead of scaffold? Point it at:
   ${packRootAbs}/docs/bootstrap-dev-bot.md
 `);
 }

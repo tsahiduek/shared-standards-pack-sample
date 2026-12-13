@@ -14,7 +14,7 @@ Product correction: the **pack** is shared and platform-owned; the **Grok Bot is
 ## Decision
 
 1. Treat `standards-bot/` as a **per-developer Agent SDK template**, not a shared org service.
-2. Document create-from-template steps in `docs/create-your-bot.md` (copy template → `agent-sdk` login → `STANDARDS_PACK_ROOT` / `standards-ref` → personal GitHub scope → smoke on `examples/sample-service` → consumer/Medusa).
+2. Document create paths in `docs/create-your-bot.md`: **hosted** starter prompt / deploy with trusted Cursor account identity (primary); optional local copy → `agent-sdk` login or API key → `STANDARDS_PACK_ROOT` / `standards-ref` → personal GitHub scope → smoke → consumer/Medusa (see ADR-0005).
 3. Keep ADR-0002’s **remote reference** recommendation for how consumers point at the pack.
 4. Do not operate a single shared bot that all engineers authenticate through.
 

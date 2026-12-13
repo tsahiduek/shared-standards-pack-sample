@@ -1,6 +1,6 @@
 # AGENTS.md (template)
 
-> Copy useful sections into the root of your consumer monorepo (or service subtree). Prefer a `standards-ref.yaml` pointer to the platform pack—you do not need to fork the whole pack. Each developer may run a **personal** bot from the pack’s `standards-bot/` template.
+> Copy useful sections into the root of your consumer monorepo (or service subtree). Prefer a `standards-ref.yaml` pointer to the platform pack (`pack_ref: main`)—you do not need to fork the whole pack. Each developer may run a **personal** Cursor-hosted bot (primary) or an optional local template instance.
 
 ## Intent
 
@@ -32,4 +32,4 @@ For complex or ambiguous work (cross-cutting design, triage, multi-service refac
 
 ## Continuity
 
-Each developer may instantiate a personal Grok Bot from the pack’s `standards-bot/` template (their credentials and memory). The **pack** is the shared standards layer; bots are not a shared org service and must not replace pack Rules.
+Each developer may run a personal Grok Bot with their Cursor **account** identity (hosted primary; local `login` / API key only if self-hosting). The **pack** is the shared standards layer; bots are not a shared org service and must not replace pack Rules. Bootstrap: pack `docs/bootstrap-dev-bot.md`.
