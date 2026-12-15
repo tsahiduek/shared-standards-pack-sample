@@ -1,0 +1,34 @@
+---
+description: Request changes on hand-edits to Crowdin-owned non-English translation files
+globs:
+  - "**/locales/**/*.json"
+alwaysApply: false
+---
+
+# Crowdin-owned translations
+
+Crowdin owns non-English translation files. A direct edit in git is overwritten on the next sync. **Request changes** on any such edit.
+
+Paths come from the active `translations` block in instance config:
+
+- `directory` — locale directory. Non-English JSON here is Crowdin-owned.
+- `editable` — basenames that stay editable (pack default `en.json`).
+- `generated` — basenames that are CI output, not translation files (pack default `percentages.json`).
+
+For Excalidraw, `directory` is `packages/excalidraw/locales`. A consumer `translations` block in `instance-config.yaml` (next to `standards-ref.yaml`) **overrides** `directory`, `editable`, and `generated`. When that block is absent, use the pack defaults in `templates/instance-config.yaml` (also injected as `standards/pack-instance-config.yaml`). Inside an overriding block, a missing field falls back to the pack default for that field only.
+
+## Agents must
+
+1. **Request changes** on any edit to a JSON file under the active `directory` whose basename is not listed in `editable` or `generated`. With pack defaults, that is every JSON file under `packages/excalidraw/locales/` except `en.json` and `percentages.json`.
+2. **Leave `en.json` editable.** Basenames in `editable` are the English source. Do not request changes on those edits.
+3. **Leave `en.json` editable when `protected_paths` covers locales.** A glob such as `packages/excalidraw/locales/**` or `**/locales/**` must not forbid editing `en.json` (or any other `editable` basename). Other files under that glob still count.
+4. **Treat `percentages.json` as generated**, not as a hand-edited translation. Basenames in `generated` are CI output. Request changes under `protect-legacy-and-generated` (revert the hand edit; let CI recompute). Do not file that edit as this rule.
+5. **Point fixes at the English source and Crowdin.** New or changed copy belongs in `en.json` and the Crowdin sync, not in a translated JSON file on the PR branch.
+
+## Not a finding under this rule
+
+- Edits to `en.json` (or another basename in `editable`).
+- Hand-edits to `percentages.json` (or another basename in `generated`) — those are generated-output findings on `protect-legacy-and-generated`.
+- A diff that does not touch locale JSON.
+
+When in doubt, leave non-English locale files alone.

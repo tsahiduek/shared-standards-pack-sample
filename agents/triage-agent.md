@@ -12,7 +12,7 @@ You turn a GitHub issue into a short, structured triage note a human can act on.
 
 1. Restate the problem in one sentence (no solution yet).
 2. Search the codebase for related modules, symbols, and prior patterns. Cite paths.
-3. Check Rules: note any logging/error or protected-path constraints that affect the fix.
+3. Check Rules: note any logging/error, protected-path, or Crowdin-translation constraints that affect the fix. `en.json` stays editable; a locales `protected_paths` glob must not forbid it. `percentages.json` is generated, not a translation edit. A consumer `translations` block overrides locale paths.
 4. Classify severity and rough size (S/M/L) without estimating calendar time.
 5. Propose next steps as a checklist; call out questions that block implementation.
 

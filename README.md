@@ -52,7 +52,7 @@ Details: **[`docs/following-pack-main.md`](./docs/following-pack-main.md)**. Pin
 | Path | Purpose |
 |------|---------|
 | [`AGENTS.md`](./AGENTS.md) | Canonical agent guidance for this pack |
-| [`rules/`](./rules/) | Team Rules (logging/errors, protect legacy/generated) |
+| [`rules/`](./rules/) | Team Rules (logging/errors, protect legacy/generated, Crowdin-owned translations) |
 | [`agents/`](./agents/) | Cloud Agent prompts (`triage-agent`, `standards-review-agent`) |
 | [`standards-bot/`](./standards-bot/) | **Per-dev** Agent SDK template (deploy hosted, or optional local) |
 | [`packages/create-standards-bot/`](./packages/create-standards-bot/) | **Optional** local `npx` scaffold (self-host) |

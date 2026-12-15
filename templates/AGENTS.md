@@ -16,7 +16,8 @@ For complex or ambiguous work (cross-cutting design, triage, multi-service refac
 2. Search the owning service under `{{SERVICE_ROOT}}` before proposing new modules or APIs.
 3. Treat paths listed in the **active** instance config as protected (`protected_paths`). Prefer a consumer root `instance-config.yaml` next to `standards-ref.yaml`; when absent, pack defaults are `legacy/` and `generated/`. Escalate if a task requires touching them.
 4. Prefer existing logging and error helpers over ad-hoc `console.*` or bare throws; scope logging checks to `service_roots` from that same binding.
-5. Keep PRs scoped; do not “drive-by” unrelated packages.
+5. Non-English translation files are Crowdin-owned (`rules/crowdin-owned-translations.mdc`). Request changes on those edits. `en.json` stays editable, including when a locales `protected_paths` glob matches it. `percentages.json` is generated CI output, not a hand-edited translation. A consumer `translations` block overrides those paths; otherwise the pack defaults in `instance-config.yaml` apply.
+6. Keep PRs scoped; do not “drive-by” unrelated packages.
 
 ## Where to look
 

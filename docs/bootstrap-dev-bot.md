@@ -30,7 +30,7 @@ Prefer reading the pack from GitHub `main` (this doc’s repo) or from an alread
 
 - Pack repo: `https://github.com/tsahiduek/shared-standards-pack-sample`
 - Default ref: **`main`**
-- Confirm reachable: pack `AGENTS.md`, `rules/` (including `logging-and-error-handling.mdc` and `protect-legacy-and-generated.mdc`)
+- Confirm reachable: pack `AGENTS.md`, `rules/` (including `logging-and-error-handling.mdc`, `protect-legacy-and-generated.mdc`, and `crowdin-owned-translations.mdc`)
 
 If the host already exposes `STANDARDS_PACK_ROOT`, verify:
 
@@ -74,7 +74,7 @@ pack_ref: main
 ### 5. Validate (hosted)
 
 - [ ] Call `load_standards` (or read pack `rules/` + `AGENTS.md`) and list Rule filenames.
-- [ ] Confirm `logging-and-error-handling.mdc` and `protect-legacy-and-generated.mdc` are present.
+- [ ] Confirm `logging-and-error-handling.mdc`, `protect-legacy-and-generated.mdc`, and `crowdin-owned-translations.mdc` are present.
 - [ ] Optional smoke: walk `examples/sample-service` in the pack on `main` (concepts / logging Rules)—no local `npm` required for the hosted checklist.
 
 ### 6. Explain refresh to the developer
@@ -92,7 +92,7 @@ Stop and ask the developer if:
 
 - [ ] They require a **pinned** tag/SHA instead of `main` (compliance freeze).
 - [ ] They explicitly want **local self-host** (CLI / API key)—then use the optional section below.
-- [ ] A Rule forbids the requested consumer change (`legacy/` / `generated/`).
+- [ ] A Rule forbids the requested consumer change (`legacy/` / `generated/`, or a non-English Crowdin locale file). `en.json` stays editable.
 
 ---
 
@@ -144,7 +144,7 @@ export STANDARDS_PACK_ROOT=…   # durable pack on main
 npm run validate
 npm run check
 npx --yes "@grok/agent-sdk@0.7.9" run --json \
-  --message "Call load_standards and list Rule filenames. Confirm logging and protect-legacy Rules exist."
+  --message "Call load_standards and list Rule filenames. Confirm logging, protect-legacy, and Crowdin translation Rules exist."
 ```
 
 Refresh: `git -C "$STANDARDS_PACK_ROOT" pull --ff-only`, then a **new** turn.

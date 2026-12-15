@@ -136,10 +136,10 @@ cd "$STANDARDS_PACK_ROOT/examples/sample-service" && npm start
 ```bash
 cd ~/bots/my-standards-bot
 npx --yes "@grok/agent-sdk@0.7.9" run --json \
-  --message "Call load_standards and list Rule filenames. Confirm logging and protect-legacy Rules exist."
+  --message "Call load_standards and list Rule filenames. Confirm logging, protect-legacy, and Crowdin translation Rules exist."
 ```
 
-Expect `load_standards` to list pack Rules such as `logging-and-error-handling.mdc` and `protect-legacy-and-generated.mdc`.
+Expect `load_standards` to list pack Rules such as `logging-and-error-handling.mdc`, `protect-legacy-and-generated.mdc`, and `crowdin-owned-translations.mdc`.
 
 ### C6. Optional local deploy dry-run
 

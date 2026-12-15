@@ -31,7 +31,7 @@ For complex design, multi-file refactors, triage across unclear requirements, or
 
 | Path | Role |
 |------|------|
-| `rules/` | Team Rules (logging/errors, protected paths, …) |
+| `rules/` | Team Rules (logging/errors, protected paths, Crowdin translations, …) |
 | `agents/` | Cloud Agent prompt templates |
 | `standards-bot/` | **Per-developer** Agent SDK template (hosted deploy or optional local; includes `memoryHook` + GitHub `standards/` adapter) |
 | `packages/create-standards-bot/` | Optional local `npx` scaffold (self-host) |

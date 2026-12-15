@@ -18,6 +18,20 @@ protected_paths:
   - "**/legacy/**"
   - "**/generated/**"
 
+# Crowdin-owned translations. A consumer `translations` block overrides these
+# paths. Non-English JSON under `directory` is not a hand-edit surface.
+# `editable` basenames stay editable — a locales glob in protected_paths must
+# not forbid them. `generated` basenames are CI output, not translation files
+# (judge hand-edits with protect-legacy-and-generated).
+# Excalidraw default: non-English JSON under packages/excalidraw/locales/.
+translations:
+  owner: crowdin
+  directory: packages/excalidraw/locales
+  editable:
+    - en.json
+  generated:
+    - percentages.json
+
 rules_dir: rules
 agents_dir: agents
 adrs_dir: adrs

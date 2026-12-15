@@ -141,13 +141,13 @@ export async function standardsWorkspaceFiles(
   if (fetched) {
     files["standards/instance-config.yaml"] = fetched;
     files["standards/INSTANCE_CONFIG_SOURCE.txt"] =
-      "consumer (fetched next to standards-ref.yaml from the PR repo)\nUse service_roots for logging/error scope and protected_paths for protect-legacy checks.";
+      "consumer (fetched next to standards-ref.yaml from the PR repo)\nUse service_roots for logging/error scope and protected_paths for protect-legacy checks.\nUse the consumer translations block when present; otherwise the pack default translations block. A locales protected_paths glob must not forbid en.json. percentages.json is generated, not a translation edit.";
   } else if (snap.instanceConfig) {
     files["standards/instance-config.yaml"] = snap.instanceConfig;
     files["standards/INSTANCE_CONFIG_SOURCE.txt"] =
       snap.instanceConfigSource === "consumer"
-        ? "consumer (instance-config.yaml next to standards-ref.yaml)\nUse service_roots for logging/error scope and protected_paths for protect-legacy checks."
-        : "pack-default (templates/instance-config.yaml)\nConsumer had no instance-config.yaml beside standards-ref.yaml.";
+        ? "consumer (instance-config.yaml next to standards-ref.yaml)\nUse service_roots for logging/error scope and protected_paths for protect-legacy checks.\nUse the consumer translations block when present; otherwise the pack default translations block. A locales protected_paths glob must not forbid en.json. percentages.json is generated, not a translation edit."
+        : "pack-default (templates/instance-config.yaml)\nConsumer had no instance-config.yaml beside standards-ref.yaml.\nUse the translations block for Crowdin locale paths. A locales protected_paths glob must not forbid en.json. percentages.json is generated, not a translation edit.";
   }
 
   for (const [name, body] of Object.entries(snap.ruleBodies)) {
