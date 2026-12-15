@@ -1,3 +1,5 @@
 node_modules/
 .agent-sdk/
 *.log
+# Turn journal lives in project state; never seed memory/ into the template.
+memory/

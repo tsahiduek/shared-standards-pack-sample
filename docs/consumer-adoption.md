@@ -10,9 +10,10 @@ This pack is **platform-owned** and **shared**. Developers each use their **own*
 
 1. Copy [`templates/standards-ref.yaml`](../templates/standards-ref.yaml) to the consumer root as `standards-ref.yaml`.
 2. Set `pack_repo` + **`pack_ref: main`** (default). Pin a tag/SHA only when you need a freeze.
-3. Ensure the bot host can resolve the pack (hosted mount / injection / `STANDARDS_PACK_ROOT`, **or** `local_path` when the pack sits beside the consumer).
-4. Refresh the pack source when needed — updates show up on **later** turns, not magic-live mid-session.
-5. Each developer points **their** bot at the consumer repo for work (hosted: account/OAuth); leave standards resolution to the pack.
+3. Optionally add a root `instance-config.yaml` **next to** `standards-ref.yaml` with consumer `service_roots` and `protected_paths` (start from [`templates/instance-config.yaml`](../templates/instance-config.yaml)). Reviews use that binding when present; otherwise pack defaults (`legacy/` / `generated/`).
+4. Ensure the bot host can resolve the pack (hosted mount / injection / `STANDARDS_PACK_ROOT`, **or** `local_path` when the pack sits beside the consumer).
+5. Refresh the pack source when needed — updates show up on **later** turns, not magic-live mid-session.
+6. Each developer points **their** bot at the consumer repo for work (hosted: account/OAuth); leave standards resolution to the pack.
 
 **Why this wins:** one file in Medusa (or any consumer), no duplicated Rules, no per-update consumer PR just to track `main`. No shared bot service to operate.
 

@@ -73,6 +73,22 @@ async function findStandardsRef(consumerRoot: string): Promise<string | undefine
   return undefined;
 }
 
+/**
+ * Consumer binding next to `standards-ref.yaml` (same directory).
+ * Returns the path when present; otherwise undefined (use pack defaults).
+ */
+export async function findConsumerInstanceConfig(
+  consumerRoot = process.env.CONSUMER_REPO_ROOT ?? process.cwd(),
+): Promise<string | undefined> {
+  const refPath = await findStandardsRef(consumerRoot);
+  const dir = refPath !== undefined ? dirname(refPath) : consumerRoot;
+  const candidate = join(dir, "instance-config.yaml");
+  if (await exists(candidate)) {
+    return candidate;
+  }
+  return undefined;
+}
+
 /** Minimal YAML subset: `key: value` lines (enough for standards-ref). */
 async function parseStandardsRef(path: string): Promise<StandardsRef> {
   const text = await readFile(path, "utf8");

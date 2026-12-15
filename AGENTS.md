@@ -33,7 +33,7 @@ For complex design, multi-file refactors, triage across unclear requirements, or
 |------|------|
 | `rules/` | Team Rules (logging/errors, protected paths, …) |
 | `agents/` | Cloud Agent prompt templates |
-| `standards-bot/` | **Per-developer** Agent SDK template (hosted deploy or optional local) |
+| `standards-bot/` | **Per-developer** Agent SDK template (hosted deploy or optional local; includes `memoryHook` + GitHub `standards/` adapter) |
 | `packages/create-standards-bot/` | Optional local `npx` scaffold (self-host) |
 | `docs/create-your-bot.md` | Create paths: hosted primary, local optional |
 | `docs/bootstrap-dev-bot.md` | Hosted starter-prompt checklist for an *existing* bot |

@@ -1,6 +1,8 @@
 # Shared Standards Pack — instance config
-# Copy into your monorepo and adjust paths/names. Agents and humans should
-# treat this as the pack’s local binding, not a runtime service.
+# Prefer placing a consumer copy at the monorepo root next to standards-ref.yaml.
+# Personal bots and standards-review use that file when present; otherwise these
+# pack defaults apply. Agents and humans should treat this as a binding, not a
+# runtime service.
 
 pack:
   name: shared-standards-pack
