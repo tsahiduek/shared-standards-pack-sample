@@ -49,11 +49,11 @@ Do not describe the channel as identical to the CLI path.
 ```text
 STANDARDS_PACK_ROOT  →  absolute/relative path to the pack checkout on main
 standards-ref.yaml   →  consumer pointer (local_path or pack_repo@pack_ref: main)
-instance-config.yaml →  optional consumer binding beside standards-ref (service_roots / protected_paths)
+instance-config.yaml →  optional consumer binding beside standards-ref (service_roots / protected_paths / translations)
 default              →  ../  when running the template inside this pack repo
 ```
 
-When the consumer binding is absent, reviews use pack `templates/instance-config.yaml` defaults. Set `CONSUMER_REPO_ROOT` when the process cwd is not the consumer checkout. Refresh the pack source to pick up Rules; already-running turns do not hot-reload.
+When the consumer binding is absent, reviews use pack `templates/instance-config.yaml` defaults. A consumer `translations` block overrides Crowdin locale paths; when the consumer file omits `translations`, the pack default block still applies. A locales `protected_paths` glob must not forbid `en.json`. `percentages.json` is generated, not a translation edit. Set `CONSUMER_REPO_ROOT` when the process cwd is not the consumer checkout. Refresh the pack source to pick up Rules; already-running turns do not hot-reload.
 
 ## Memory (turn journal)
 

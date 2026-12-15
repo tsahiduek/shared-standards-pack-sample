@@ -24,3 +24,9 @@ Paths matching `**/legacy/**` and `**/generated/**` (see `templates/instance-con
 - Regenerating `generated/` via the project’s documented codegen command (not hand-patches).
 
 When in doubt, leave the file alone and document the blocker in the PR or triage note.
+
+## Locales, English source, and generated stats
+
+A `protected_paths` glob that covers a locales tree (for example `packages/excalidraw/locales/**` or `**/locales/**`) must **not** forbid editing `en.json` (or any basename in the active `translations.editable` list). English source stays editable. Judge other non-English locale JSON with `rules/crowdin-owned-translations.mdc`.
+
+`percentages.json` (and any basename in the active `translations.generated` list) stays generated CI output. A hand edit is a finding under **this** rule: revert it and let CI recompute. Do not treat that file as a hand-edited translation.

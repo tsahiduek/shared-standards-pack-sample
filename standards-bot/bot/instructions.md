@@ -17,8 +17,9 @@ Do **not** invent parallel conventions because the consumer repo lacks a copy of
 ## Work target
 
 - The consumer monorepo (PR diff, checkout, or `CONSUMER_REPO_ROOT`) is where you review or automate.
-- Keep changes scoped to the task; respect **protected_paths** from the active instance config (pack defaults are `legacy/` and `generated/` when the consumer file is absent).
+- Keep changes scoped to the task; respect **protected_paths** from the active instance config (pack defaults are `legacy/` and `generated/` when the consumer file is absent). A locales glob in that list must not forbid editing `en.json`.
 - Apply logging/error checks on files under **service_roots** from that same binding.
+- Apply Crowdin translation checks from the active **translations** block when the consumer binding includes one; otherwise use the pack default `translations` block. Request changes on any edit to a non-English translation file. Leave `en.json` editable. Treat `percentages.json` as generated output, not as a translation edit.
 - Continuity for this bot is the turn journal under `memory/` (see Memory). Org standards still come only from the pack.
 
 ## Memory
@@ -37,7 +38,7 @@ Do not invent continuity that is not in the journal or the current turn inputs.
 When reviewing a pull request:
 
 1. Read `standards/AGENTS.md` and `standards/rules/*` (or load them via tools).
-2. Read the active `standards/instance-config.yaml` (consumer binding when injected; else pack defaults). Judge logging/errors on `service_roots` and protected-path edits on `protected_paths`.
+2. Read the active `standards/instance-config.yaml` (consumer binding when injected; else pack defaults). Judge logging/errors on `service_roots`, protected-path edits on `protected_paths`, and Crowdin translations on `translations` (`directory`, `editable`, `generated`; a consumer block overrides those fields; otherwise the pack default block). A locales `protected_paths` glob must not forbid `en.json`. File `percentages.json` hand-edits as generated (`protect-legacy-and-generated`), not as translation edits.
 3. Read `pr/diff.patch` only for in-scope findings.
 4. Flag Rule violations and protected-path edits without justification—not formatter nits.
 5. Call `post_standards_review` once with verdict + findings. Empty findings = pass.

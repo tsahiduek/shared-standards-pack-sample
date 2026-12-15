@@ -35,7 +35,7 @@ export default githubChannel({
       auth: dispatch.auth,
       context: [
         "Standards live under standards/ (shared platform pack). Read standards/AGENTS.md and standards/rules/ before judging the diff.",
-        "Active binding is standards/instance-config.yaml (consumer file next to standards-ref.yaml when present; else pack defaults). Judge logging on service_roots and protect on protected_paths.",
+        "Active binding is standards/instance-config.yaml (consumer file next to standards-ref.yaml when present; else pack defaults). Judge logging on service_roots, protect on protected_paths, and Crowdin translations on the translations block (directory, editable, generated; consumer block overrides those fields; else the pack default block). A locales protected_paths glob must not forbid en.json. percentages.json is generated, not a translation edit.",
         "Consumer PR diff is pr/diff.patch. Review only that diff against pack Rules.",
         "Call load_standards if you need an index; call post_standards_review once when done.",
       ],

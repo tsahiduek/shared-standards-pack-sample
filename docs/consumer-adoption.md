@@ -10,7 +10,7 @@ This pack is **platform-owned** and **shared**. Developers each use their **own*
 
 1. Copy [`templates/standards-ref.yaml`](../templates/standards-ref.yaml) to the consumer root as `standards-ref.yaml`.
 2. Set `pack_repo` + **`pack_ref: main`** (default). Pin a tag/SHA only when you need a freeze.
-3. Optionally add a root `instance-config.yaml` **next to** `standards-ref.yaml` with consumer `service_roots` and `protected_paths` (start from [`templates/instance-config.yaml`](../templates/instance-config.yaml)). Reviews use that binding when present; otherwise pack defaults (`legacy/` / `generated/`).
+3. Optionally add a root `instance-config.yaml` **next to** `standards-ref.yaml` with consumer `service_roots`, `protected_paths`, and an optional `translations` block (start from [`templates/instance-config.yaml`](../templates/instance-config.yaml)). Reviews use that binding when present; otherwise pack defaults (`legacy/` / `generated/`, and the pack `translations` paths). A `translations` block overrides locale, English-source, and generated-stats paths. A locales `protected_paths` glob must not forbid editing `en.json`.
 4. Ensure the bot host can resolve the pack (hosted mount / injection / `STANDARDS_PACK_ROOT`, **or** `local_path` when the pack sits beside the consumer).
 5. Refresh the pack source when needed — updates show up on **later** turns, not magic-live mid-session.
 6. Each developer points **their** bot at the consumer repo for work (hosted: account/OAuth); leave standards resolution to the pack.
@@ -37,7 +37,7 @@ Copy only the surface you need into the consumer (root or `standards/`):
 - `rules/`
 - `agents/`
 - `templates/AGENTS.md` → merge into consumer `AGENTS.md`
-- `templates/instance-config.yaml` → adjust `service_roots` / `protected_paths`
+- `templates/instance-config.yaml` → adjust `service_roots` / `protected_paths` / `translations`
 - `adrs/` (optional)
 
 Wire Rules into your Grok Build / Cursor Rules location. This matches a pure “pack travels with the repo” workflow—but copies can drift until you re-sync. Developers can still create a personal bot later (`npx` create or bootstrap doc).
