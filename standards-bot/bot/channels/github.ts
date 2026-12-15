@@ -6,7 +6,10 @@ const MAX_DIFF_CHARS = 150_000;
 
 /**
  * Per-developer GitHub channel: your Cursor account, your consumer repos.
- * Injects the *shared* pack into `standards/` and the consumer PR into `pr/`.
+ *
+ * Explicit adapter: copies pack files into `standards/` and the consumer PR
+ * into `pr/`. That is not the same process as the editor/CLI reading the
+ * consumer tree in place.
  */
 export default githubChannel({
   botName: "standards-bot",
@@ -32,20 +35,30 @@ export default githubChannel({
       auth: dispatch.auth,
       context: [
         "Standards live under standards/ (shared platform pack). Read standards/AGENTS.md and standards/rules/ before judging the diff.",
+        "Active binding is standards/instance-config.yaml (consumer file next to standards-ref.yaml when present; else pack defaults). Judge logging on service_roots and protect on protected_paths.",
         "Consumer PR diff is pr/diff.patch. Review only that diff against pack Rules.",
         "Call load_standards if you need an index; call post_standards_review once when done.",
       ],
       async workspaceFiles() {
         const octokit = await ctx.github.getOctokit();
-        const diff = await octokit.rest.pulls.get({
-          owner: ctx.repository.owner,
-          repo: ctx.repository.name,
-          pull_number: pr.number,
-          mediaType: { format: "diff" },
-        });
+        const owner = ctx.repository.owner;
+        const repo = ctx.repository.name;
+        const ref = pr.headSha;
+
+        const [diff, consumerConfig] = await Promise.all([
+          octokit.rest.pulls.get({
+            owner,
+            repo,
+            pull_number: pr.number,
+            mediaType: { format: "diff" },
+          }),
+          fetchRepoText(octokit, owner, repo, "instance-config.yaml", ref),
+        ]);
+
         const text = typeof diff.data === "string" ? diff.data : "";
         const standards = await standardsWorkspaceFiles(
           process.env.CONSUMER_REPO_ROOT,
+          { consumerInstanceConfigText: consumerConfig },
         );
         return {
           ...standards,
@@ -64,3 +77,46 @@ export default githubChannel({
     };
   },
 });
+
+type OctokitLike = {
+  rest: {
+    repos: {
+      getContent: (args: {
+        owner: string;
+        repo: string;
+        path: string;
+        ref?: string;
+      }) => Promise<{ data: unknown }>;
+    };
+  };
+};
+
+/** Read a UTF-8 text file from the PR head; return null if missing. */
+async function fetchRepoText(
+  octokit: OctokitLike,
+  owner: string,
+  repo: string,
+  path: string,
+  ref: string,
+): Promise<string | null> {
+  try {
+    const res = await octokit.rest.repos.getContent({ owner, repo, path, ref });
+    const data = res.data;
+    if (
+      data &&
+      typeof data === "object" &&
+      !Array.isArray(data) &&
+      "type" in data &&
+      (data as { type?: string }).type === "file" &&
+      "content" in data &&
+      typeof (data as { content?: unknown }).content === "string"
+    ) {
+      const encoding = (data as { encoding?: string }).encoding ?? "base64";
+      const content = (data as { content: string }).content.replace(/\n/g, "");
+      return Buffer.from(content, encoding as BufferEncoding).toString("utf8");
+    }
+  } catch {
+    return null;
+  }
+  return null;
+}

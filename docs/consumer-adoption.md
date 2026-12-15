@@ -1,18 +1,19 @@
 # Adopting the Shared Standards Pack in a consumer repo
 
-This pack is **platform-owned** and **shared**. Developers each instantiate their **own** Grok Bot from [`standards-bot/`](../standards-bot/) (see [`create-your-bot.md`](./create-your-bot.md)). Those personal bots load **this repository** as the standards source while working on other projects—for example a Medusa monorepo.
+This pack is **platform-owned** and **shared**. Developers each use their **own** Grok Bot (see [`create-your-bot.md`](./create-your-bot.md)). Those personal bots load **this repository** as the standards source while working on other projects—for example a Medusa monorepo.
 
-**Default:** follow pack **`main`** ([`following-pack-main.md`](./following-pack-main.md)). Consumer repos should **not** fork the whole pack just to get started.
+**Primary:** Cursor-**hosted** bot + trusted Cursor account identity / channel OAuth. **Optional:** local Agent SDK self-host. **Default pack follow:** **`main`** ([`following-pack-main.md`](./following-pack-main.md)). Consumer repos should **not** fork the whole pack just to get started.
 
 ## Recommended (lightest with personal bots): remote reference + main-follow
 
-**Idea:** the consumer keeps a tiny pointer; each developer’s bot loads Rules / `AGENTS.md` / `agents/` from a checkout of this pack on `main`.
+**Idea:** the consumer keeps a tiny pointer; each developer’s bot loads Rules / `AGENTS.md` / `agents/` from pack **`main`**.
 
 1. Copy [`templates/standards-ref.yaml`](../templates/standards-ref.yaml) to the consumer root as `standards-ref.yaml`.
 2. Set `pack_repo` + **`pack_ref: main`** (default). Pin a tag/SHA only when you need a freeze.
-3. Each developer keeps a durable clone on `main` and exports `STANDARDS_PACK_ROOT`, **or** sets `local_path` in the ref file if the pack is checked out beside the consumer.
-4. Refresh with `git -C "$STANDARDS_PACK_ROOT" pull` — updates show up on **later** turns, not magic-live mid-session.
-5. Each developer points **their** bot at the consumer repo for work; leave standards resolution to the pack.
+3. Optionally add a root `instance-config.yaml` **next to** `standards-ref.yaml` with consumer `service_roots` and `protected_paths` (start from [`templates/instance-config.yaml`](../templates/instance-config.yaml)). Reviews use that binding when present; otherwise pack defaults (`legacy/` / `generated/`).
+4. Ensure the bot host can resolve the pack (hosted mount / injection / `STANDARDS_PACK_ROOT`, **or** `local_path` when the pack sits beside the consumer).
+5. Refresh the pack source when needed — updates show up on **later** turns, not magic-live mid-session.
+6. Each developer points **their** bot at the consumer repo for work (hosted: account/OAuth); leave standards resolution to the pack.
 
 **Why this wins:** one file in Medusa (or any consumer), no duplicated Rules, no per-update consumer PR just to track `main`. No shared bot service to operate.
 
@@ -26,8 +27,8 @@ pack_ref: main
 
 | Path | Doc |
 |------|-----|
-| New bot via `npx` | [`../packages/create-standards-bot`](../packages/create-standards-bot/) · [`create-your-bot.md`](./create-your-bot.md) |
-| Existing bot + starter prompt | [`bootstrap-dev-bot.md`](./bootstrap-dev-bot.md) |
+| Hosted bot + starter prompt (**primary**) | [`bootstrap-dev-bot.md`](./bootstrap-dev-bot.md) · [`create-your-bot.md`](./create-your-bot.md) |
+| Local `npx` scaffold (**optional self-host**) | [`../packages/create-standards-bot`](../packages/create-standards-bot/) |
 
 ## When you have no personal bot yet: selective copy
 
@@ -62,10 +63,10 @@ Use when you want a git-linked checkout inside the consumer without a separate c
 ## Medusa-style checklist
 
 1. Add `standards-ref.yaml` at the Medusa repo root with `pack_ref: main` (pointer only).
-2. Each developer creates or bootstraps their bot ([`create-your-bot.md`](./create-your-bot.md) / [`bootstrap-dev-bot.md`](./bootstrap-dev-bot.md)) and sets `STANDARDS_PACK_ROOT` / `local_path` to a pack checkout on `main`.
-3. Attach GitHub on **their** bot to the Medusa repo; confirm `standards/` appears in the bot workspace and reviews cite pack Rules.
+2. Each developer bootstraps their **hosted** bot with [`bootstrap-dev-bot.md`](./bootstrap-dev-bot.md) (or follows [`create-your-bot.md`](./create-your-bot.md)); ensure pack `main` is resolvable on the host. Local self-host may set `STANDARDS_PACK_ROOT` / `local_path` explicitly.
+3. Attach GitHub on **their** bot to the Medusa repo via account / OAuth (`cursorAccount`); confirm `standards/` appears in the bot workspace and reviews cite pack Rules.
 4. Optionally copy `templates/AGENTS.md` snippets into Medusa’s own `AGENTS.md` so human-driven Cloud Agents see the same intent when a personal bot is idle.
-5. For a compliance freeze, switch `pack_ref` to a tag/SHA and check out that ref; bump via a small Medusa PR when adopting a new pin.
+5. For a compliance freeze, switch `pack_ref` to a tag/SHA and check out / mount that ref; bump via a small Medusa PR when adopting a new pin.
 
 ## Sync cadence
 
